@@ -11,33 +11,45 @@ class Inventory:
         self.products = products
 
     def view_products(self):
+        print('\n===== TindaKo Inventory =====\n')
+
+        for number, (product, price) in enumerate(
+            self.products.items(), start=1):
+            print(f'{number}. {product} - ₱{price:.2f}')
+
+    def manage_menu(self):
         while True:
-            print('\n===== TindaKo Inventory =====\n')
+            print('\n===== Manage Products =====\n')
 
-            for number, (product, price) in enumerate(
-                self.products.items(), start=1
-            ):
-                print(f'{number}. {product} - ₱{price:.2f}')
+            try:
+                manage = int(input(
+                    '1. View Products\n'
+                    '2. Add Product\n'
+                    '3. Update Product Price\n'
+                    '4. Delete Product\n'
+                    '5. Back to Main Menu\n\n'
+                    'Please enter a number: '
 
-            manage = input('\nDo you want to add a new product? (Yes/No): ').strip().lower()
-
-            if manage == 'yes':
+                ))
+            
+            except ValueError:
+                print('\nPlease enter a number.')
+                continue
+        
+            if manage == 1:
+                self.view_products()
+            elif manage == 2:
                 self.add_product()
-            elif manage == 'no':
-                while True:
-                    update = input("\nDo you want to update an existing product's price?(Yes/No): ").strip().lower()
-                    if update == 'yes':
-                        self.update_product()
-                        break
-                    elif update == 'no':
-                        print("\nThank you.")
-                        break
-                    else:
-                        print("\nEnter a proper answer.")
-                        continue
-                break   
+            elif manage == 3:
+                self.update_product()
+            elif manage == 4:
+                print('comming soon') #self.delete_product()
+            elif manage == 5:
+                break
             else:
-                print('\nPlease enter a proper answer.')
+                 print('Enter number from 1-5.')
+
+
 
     def add_product(self):
         name = input('\nPlease enter your product: ').strip().title()
@@ -85,7 +97,7 @@ class Inventory:
                 continue
 
             if action == 1:
-                self.view_products()
+                self.manage_menu()
             elif action == 2:
                 print('New Transaction: Coming soon!')
             elif action == 3:
