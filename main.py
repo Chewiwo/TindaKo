@@ -19,23 +19,35 @@ class Inventory:
             ):
                 print(f'{number}. {product} - ₱{price:.2f}')
 
-            manage = input(
-                '\nDo you want to add a new product? (Yes/No): '
-            ).lower()
+            manage = input('\nDo you want to add a new product? (Yes/No): ').strip().lower()
 
             if manage == 'yes':
                 self.add_product()
             elif manage == 'no':
-                print('Thank you.')
-                break
+                while True:
+                    update = input("\nDo you want to update an existing product's price?(Yes/No): ").strip().lower()
+                    if update == 'yes':
+                        self.update_product()
+                        break
+                    elif update == 'no':
+                        print("\nThank you.")
+                        break
+                    else:
+                        print("\nEnter a proper answer.")
+                        continue
+                break   
             else:
-                print('Please enter a proper answer.')
+                print('\nPlease enter a proper answer.')
 
     def add_product(self):
-        name = input('\nPlease enter your product: ').strip()
+        name = input('\nPlease enter your product: ').strip().title()
 
         if not name:
-            print('Product name cannot be empty.')
+            print('\nProduct name cannot be empty.')
+            return
+
+        if name in self.products:
+            print(f'\n{name} already exists in the inventory.')
             return
 
         while True:
@@ -43,18 +55,16 @@ class Inventory:
                 price = float(input("\nPlease enter your product's price: "))
 
                 if price <= 0:
-                    print('Invalid input. Price must be greater than zero.')
+                    print('\nInvalid input. Price must be greater than zero.')
                 else:
                     break
 
             except ValueError:
-                print('Invalid input. Please enter a number.')
+                print('\nInvalid input. Please enter a number.')
 
-        if name in self.products:
-            print(f'{name} already exists in the inventory.')
-        else:
-            self.products[name] = price
-            print(f'\n{name} has been added!')
+        
+        self.products[name] = price
+        print(f'\n{name} has been added!')
 
     def main(self):
         while True:
@@ -71,7 +81,7 @@ class Inventory:
                 ))
 
             except ValueError:
-                print('Please enter a valid number.')
+                print('\nPlease enter a valid number.')
                 continue
 
             if action == 1:
@@ -86,8 +96,33 @@ class Inventory:
                 print('Thank you for using TindaKo!')
                 break
             else:
-                print('Please enter a number from 1 to 5.')
+                print('\nPlease enter a number from 1 to 5.')
+
+    def update_product(self):
+        name = input('\nEnter the product name to update: ').strip().title()
+        if name in self.products:
+            current = self.products[name] 
+            print(f'\nCurrent price: ₱{current:.2f}')
+            while True:
+                try:
+                     new_price = float(input('\nEnter new price: '))
+                     if new_price <= 0:
+                        print('\nPlease enter a valid price.')
+                     else:
+                        self.products[name] = new_price
+                        print(f"\n{name}'s price has been updated.")
+                        break
+                except ValueError:
+                    print('\nInvalid price.')
+        else:
+            print('\nProduct is not in inventory.')
+      
+
+
+
 
 
 inventory = Inventory(products)
 inventory.main()
+
+
