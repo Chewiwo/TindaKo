@@ -32,7 +32,7 @@ class Inventory:
             if action == 1:
                 self.manage_menu()
             elif action == 2:
-                print('New Transaction: Coming soon!')
+                self.new_transaction()
             elif action == 3:
                 print('View Transactions: Coming soon!')
             elif action == 4:
@@ -155,6 +155,48 @@ class Inventory:
             else:
                 print("\nProduct doesn't exist.")
                 return
+
+    def new_transaction(self):
+        self.view_products()
+        print('\n===== New Transaction =====\n')
+        total_bill = []
+        while True:
+           
+            item = input('\nEnter product: ').strip().title()
+
+            if not self.products:
+                print('No products available.')
+                return
+
+            if item in self.products:
+                try:
+                    quantity = int(input('\nEnter quantity of product/s: '))
+                    if quantity <= 0:
+                        print('\nQuantity must be greater than zero.')
+                        continue
+                    else:
+                        amount = quantity * self.products[item]
+                        print(f'\nPrice: ₱{self.products[item]:.2f}\nQuantity: {quantity}\nSubtotal: {amount:.2f}')
+                        total_bill.append(amount)
+
+                        while True:
+                            again = input('\nAdd another product? (Yes/No): ').strip().lower()
+                            if again == 'yes':
+                                break
+                            elif again == 'no':
+                                print(f'\nTotal bill:  ₱{sum(total_bill):.2f}')
+                                return
+                            else:
+                                print('\nPlease enter yes or no.')
+                                
+                            
+                except ValueError:
+                    print('\nPlease enter a number.')
+
+            else:
+                print('\nProduct not found.')    
+
+
 
 
 inventory = Inventory(products)
