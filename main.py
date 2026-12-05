@@ -157,16 +157,18 @@ class Inventory:
                 return
 
     def new_transaction(self):
+        
+        if not self.products:
+            print('No products available.')
+            return
+        
         self.view_products()
+        
         print('\n===== New Transaction =====\n')
-        total_bill = []
+        cart = {}
         while True:
            
             item = input('\nEnter product: ').strip().title()
-
-            if not self.products:
-                print('No products available.')
-                return
 
             if item in self.products:
                 try:
@@ -177,15 +179,28 @@ class Inventory:
                     else:
                         amount = quantity * self.products[item]
                         print(f'\nPrice: ₱{self.products[item]:.2f}\nQuantity: {quantity}\nSubtotal: {amount:.2f}')
-                        total_bill.append(amount)
 
+                        if item in cart:
+                            cart[item]['quantity'] += quantity
+                        else:
+                            cart[item] = {
+                                'quantity': quantity,
+                                'price': self.products[item]
+                            }
                         while True:
                             again = input('\nAdd another product? (Yes/No): ').strip().lower()
                             if again == 'yes':
                                 break
                             elif again == 'no':
-                                print(f'\nTotal bill:  ₱{sum(total_bill):.2f}')
+                                total = 0
+
+                                for item, quantity in cart.items():
+                                    subtotal = quantity * self.products[item]
+                                    total += subtotal
+                                    
+                                print(f'\nTotal bill: ₱{total:.2f}')
                                 return
+                                
                             else:
                                 print('\nPlease enter yes or no.')
                                 
