@@ -208,7 +208,8 @@ class Inventory:
                                         if payment >= total:
                                             change = payment - total
                                             print(f'\nChange is:  ₱{change:.2f}')
-                                            break
+                                            self.print_receipt(cart, total, payment)
+                                            return
                                         else:
                                             print('Not enough.')
 
@@ -229,7 +230,23 @@ class Inventory:
 
     def print_receipt(self, cart, total, payment):
         print('\n===== TindaKo Receipt =====\n')
-        
+
+        for item, details in cart.items():
+            quantity = details['quantity']
+            price = details['price']
+
+            subtotal = quantity * price
+
+            print(f'{item} x{quantity} - ₱{subtotal:.2f}')
+
+        print('-----------------------------')
+        print(f'Total: ₱{total:.2f}')
+        print(f'Payment: ₱{payment:.2f}')
+        print(f'Change: ₱{payment - total:.2f}')
+        print('\nThank you for shopping!')
+
+       
+
 
 
 inventory = Inventory(products)
