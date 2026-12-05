@@ -194,12 +194,28 @@ class Inventory:
                             elif again == 'no':
                                 total = 0
 
-                                for item, quantity in cart.items():
-                                    subtotal = quantity * self.products[item]
+                                for item, details in cart.items():
+                                    subtotal = details['quantity'] * details['price']
                                     total += subtotal
-                                    
+                                   
                                 print(f'\nTotal bill: ₱{total:.2f}')
-                                return
+
+                                while True:
+
+                                    try:
+                                        payment = float(input('\nEnter payment amount: '))
+
+                                        if payment >= total:
+                                            change = payment - total
+                                            print(f'\nChange is:  ₱{change:.2f}')
+                                            break
+                                        else:
+                                            print('Not enough.')
+
+
+                                    except ValueError:
+                                        print('Input a number.')
+                                
                                 
                             else:
                                 print('\nPlease enter yes or no.')
@@ -211,7 +227,9 @@ class Inventory:
             else:
                 print('\nProduct not found.')    
 
-
+    def print_receipt(self, cart, total, payment):
+        print('\n===== TindaKo Receipt =====\n')
+        
 
 
 inventory = Inventory(products)
