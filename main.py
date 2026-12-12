@@ -10,6 +10,7 @@ class Inventory:
     
     def __init__(self, products):
         self.products = products
+        self.transactions = []
 
     def main(self):
         while True:
@@ -34,7 +35,7 @@ class Inventory:
             elif action == 2:
                 self.new_transaction()
             elif action == 3:
-                print('View Transactions: Coming soon!')
+                self.view_transactions()
             elif action == 4:
                 print('Daily Sales Report: Coming soon!')
             elif action == 5:
@@ -207,6 +208,16 @@ class Inventory:
 
                                         if payment >= total:
                                             change = payment - total
+
+                                            transaction = {
+                                                            'cart': cart,
+                                                            'total': total,
+                                                            'payment': payment,
+                                                            'change': change
+                                                        }
+
+                                            self.transactions.append(transaction)
+                                        
                                             print(f'\nChange is:  ₱{change:.2f}')
                                             self.print_receipt(cart, total, payment)
                                             return
@@ -245,7 +256,24 @@ class Inventory:
         print(f'Change: ₱{payment - total:.2f}')
         print('\nThank you for shopping!')
 
-       
+    def view_transactions(self):
+        if not self.transactions:
+            print('No recorded transactions.')
+        else:
+            print('===== Transaction History =====')
+            for number, transaction in enumerate(self.transactions, start=1):
+                print(f"\n\nTransaction #{number}\n\n")
+
+                for item, details in transaction['cart'].items():
+                    quantity = details['quantity']
+                    price = details['price']
+                    subtotal = quantity * price
+
+                    print(f'{item} x{quantity} - ₱{subtotal:.2f}')
+                    
+                print(f"Total: ₱{transaction['total']:.2f}\n"
+                        f"Payment: ₱{transaction['payment']:.2f}\n"
+                        f"Change: ₱{transaction['change']:.2f}\n")
 
 
 
