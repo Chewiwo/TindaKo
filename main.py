@@ -37,7 +37,7 @@ class Inventory:
             elif action == 3:
                 self.view_transactions()
             elif action == 4:
-                print('Daily Sales Report: Coming soon!')
+                self.daily_sales_report()
             elif action == 5:
                 print('Thank you for using TindaKo!')
                 break
@@ -258,9 +258,9 @@ class Inventory:
 
     def view_transactions(self):
         if not self.transactions:
-            print('No recorded transactions.')
+            print('\nNo recorded transactions.\n')
         else:
-            print('===== Transaction History =====')
+            print('===== Transaction History =====\n')
             for number, transaction in enumerate(self.transactions, start=1):
                 print(f"\n\nTransaction #{number}\n\n")
 
@@ -270,12 +270,32 @@ class Inventory:
                     subtotal = quantity * price
 
                     print(f'{item} x{quantity} - ₱{subtotal:.2f}')
-                    
+
                 print(f"Total: ₱{transaction['total']:.2f}\n"
                         f"Payment: ₱{transaction['payment']:.2f}\n"
                         f"Change: ₱{transaction['change']:.2f}\n")
 
+    def daily_sales_report(self):
+        if not self.transactions:
+            print('\nNo sales recorded yet.\n')
+        else:
+            total_sales = 0
+            total_products = 0
+            total_payments = 0
 
+            for transaction in self.transactions:
+                total_sales += transaction['total']
+                total_payments += transaction['payment']
+                
+                for item, details in transaction['cart'].items():
+                    total_products += details['quantity']
+                    
+
+            print('\n===== TindaKo Daily Sales Report =====\n\n')
+            print(f'Total number of transactions: {len(self.transactions)}')
+            print(f'Total products sold: {total_products}')
+            print(f'Total payments: ₱{total_payments:.2f}')
+            print(f'Total sales for today: ₱{total_sales:.2f}')
 
 inventory = Inventory(products)
 inventory.main()
